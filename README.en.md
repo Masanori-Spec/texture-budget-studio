@@ -1,12 +1,14 @@
-# TextureBudget Studio — v0.1.0 development preview
+# TextureBudget Studio — browser-verified
 
-[Download development ZIP](TextureBudgetStudio-v0.1.0-dev.zip) · [SHA-256](TextureBudgetStudio-v0.1.0-dev.zip.sha256)
+[Download verified ZIP](TextureBudgetStudio-v0.1.0-dev.zip) · [SHA-256](TextureBudgetStudio-v0.1.0-dev.zip.sha256)
 
 [日本語](README.md) · [MIT](LICENSE)
 
 **Plan simultaneous texture residency before choosing declared texture settings.** A local synthetic-asset planning studio for small games and creative projects. It combines per-mip integer logical payload accounting, deduplicated scene unions, explicit per-profile format/option constraints, finite optimum, baseline and reviews.
 
-**Development preview; real Chromium acceptance OPEN.** Twelve Node tests, independent Python, actual Godot 18 synthetic Image payload/offset observations (104 mip levels, 72,322 bytes) and HTTP16 passed. Local Chromium is unavailable (exit77); standard official CI script is prepared. Actual IndexedDB/browser, widths, screenshot inspection, physical devices and screen readers remain unverified. **No measured GPU allocation, actual device capability or visual quality claim.** All included data is synthetic and non-personal/nonconfidential.
+**Verified deliverable.** [Official real Chromium acceptance passed](https://github.com/Masanori-Spec/texture-budget-studio/actions/runs/52309110301) ([job](https://github.com/Masanori-Spec/texture-budget-studio/actions/runs/52309110301/job/161774911018), commit 14a23d3ce640826046c0282683b89c8b0fe1545f). Chromium 151.0.7922.34 passed ten checkpoints, 64 viewport/language/route checks and 16 accessible-name views, actual IndexedDB restoration/conflict, actual downloaded proof and independently verified 59,049 combinations; zero external attempts/sends/page errors. Separately actual Godot 18 synthetic Image observations (104 mip levels, 72,322 bytes and offsets) matched. **No measured GPU allocation, actual device capability or visual quality claim.** Manual screenshot inspection, physical devices, other browsers and manual screen readers remain unverified.
+
+The distribution remains the exact successful archive (filename and embedded version remain v0.1.0-dev), unchanged: 94,575 bytes, SHA-256 aa0f299b4a60296bd780db097fa66d11ec3320d2fa281896422183cceb925517, 45 manifest entries. Embedded preview-era documentation/evidence is preserved as historical; actual CI pass is documented here and in the linked run. No archive rename, rebuild or distinct version is claimed. Included data is synthetic and non-personal/nonconfidential.
 
 ## Run locally
 
@@ -34,13 +36,13 @@ Open http://127.0.0.1:8771/. Local HTTP only, file:// unsupported. Japanese defa
 - Python independently constructs mip layouts and union of sets, enumerates the entire finite Cartesian product without JS pruning, checks exact current and optimum settings/totals/contributors, lower-bound evidence, applied source proof and reconstructed target, review bindings and canonical recipe. JS recompilation also checks its internal pruning counters, full project and baseline diff. Hash consistency is not identity/signature or truth.
 - Model retains full source applied receipt, explicit reason and result hash, one pinned baseline, 3 review hashes and revision audit. IndexedDB current+previous snapshots are saved atomically with prior-hash conflict guard. Stale tab cannot silently overwrite; unsaved backup and explicit reload, recovery and memory fallback. Browser data can disappear; keep backups. Audit does not store every historical complete world.
 
-## Verified non-browser and native evidence
+## Verified independent, native and Chromium evidence
 
 - Twelve Node tests: NPOT block tails, channel intent, shared unions, exact infeasibility and optimum, unsupported current, search cap and tie-breaks, duplicate/reference refusal, apply/stale/rebind and coherent recipe rewrite refusal, eight bilingual virtual-DOM views, native recorded offsets rechecked by JS.
 - Independent Python: 62 packets (40 infeasible/21 optimum/1 HOLD, 57 diagnostic/5 reviewed), 122 profiles, 186 scenarios; 60,475 brute-force current candidates and 364 applied-source candidates, exact lower bounds and recipes, coherent hash rewrite refused.
 - Ten assets × three candidates = 59,049 declared combinations, three scenarios, optimum declared penalty46 and nine changes, overlap2,983,520B; two visited terminal leaves/4,601 pruned branches, independent full enumeration parity. Node measured13ms analysis/13ms packet, 31,009 bytes on this synthetic fixture, not a speed guarantee.
 - Actual Godot 4.8 stable: 18 generated normal Images, R8/RG8/RGB8/RGBA8 including NPOT; actual S3TC compression to BC1/BC3 on power-of-two dimensions. All 104 mip levels, 72,322 bytes and actual Image offsets agree with JS and independent Python. This is not GPU allocation or visual fidelity, and BC4/5/7, ETC2 and ASTC were not natively generated. See docs/evidence/native-payload.json.
-- Local HTTP16 exact files and strict CSP/referrer/DNS/content-type. Browser gate OPEN, script requires ten acceptance blocks including actual workflow, independent downloads/tamper refusal, real IndexedDB recovery/conflict, 64 viewport/language/route and 16 accessible-name views, meter labels, keyboard scroll access, actual 59,049-combination browser packet, zero outside attempts/sends and page errors.
+- Local HTTP16 exact files and strict CSP/referrer/DNS/content-type. Actual Chromium passed all ten blocks: strict CSP and bilingual switch/independent infeasible bound; actual mip inspection/tiny tail, invalid draft refusal and deduplicated overlap; profile-specific budget correction, lock infeasibility, explicit unsupported current; strict duplicate-key editor, explicit apply and baseline bytes; three reviews, actual proof and recipe download, independent source/target optimum and coherent tamper refusal; stale restoration; actual IndexedDB recovery/conflict; 64 responsive checks (320/390/768/1440 ×8×2, root overflow visible and width exact), 16 accessible-name views, meter labels and keyboard table; actual 59,049-combination browser proof independently checked (cost46, nine changes, overlap2,983,520B; browser measured10ms analysis/10ms packet, 31,009 bytes; fixture-specific, not a speed guarantee). Zero external attempts/sends/page errors.
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -55,7 +57,7 @@ Real browser with preinstalled official binary:
 
     TEXTUREBUDGET_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/texture-budget-acceptance
 
-[Prepared official standard free CI](.github/workflows/browser-ci.yml) for public repositories only, Ubuntu24.04, contents:read, 20 minute timeout, no caches/artifact uploads/paid runners. Verify exact development archive and complete manifest, outer/embedded workflow before tests. Actual browser gate OPEN.
+[Prepared official standard free CI](.github/workflows/browser-ci.yml) for public repositories only, Ubuntu24.04, contents:read, 20 minute timeout, no caches/artifact uploads/paid runners. Verify exact development archive and complete manifest, outer/embedded workflow before tests. Actual browser acceptance passed in the linked run.
 
 ## Deliberate limits
 

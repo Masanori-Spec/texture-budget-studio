@@ -1,12 +1,14 @@
-# TextureBudget Studio — v0.1.0 開発版
+# TextureBudget Studio — 実ブラウザ検証済み
 
-[開発ZIPを入手](TextureBudgetStudio-v0.1.0-dev.zip) · [SHA-256](TextureBudgetStudio-v0.1.0-dev.zip.sha256)
+[検証済みZIPを入手](TextureBudgetStudio-v0.1.0-dev.zip) · [SHA-256](TextureBudgetStudio-v0.1.0-dev.zip.sha256)
 
 [English](README.en.md) · [MIT](LICENSE)
 
 **場面切替で同時に保持するテクスチャを、画質候補と予算から設計する。** 小規模ゲーム・デジタル制作で素材共有と場面の重なりを確認し、機種プロファイル別に明示の候補だけから最適な論理payload設定を選ぶローカルスタジオです。
 
-**実Chromium受入未達の開発版。** Node 12本、独立Python、実Godot 18正常合成 Image の104 mip・72,322 byte/offset一致、HTTP16を確認。ローカルChromium実行ファイルなし（exit77）、公式標準CI受入脚本を同梱。実IndexedDB/競合/モバイル/スクリーンリーダー/画像の目視は未確認。**実VRAM・端末対応・画質の測定ではありません。** データは全て合成・非個人・非機密。
+**正式検証済み成果物。** [GitHub Actions 実Chromium合格](https://github.com/Masanori-Spec/texture-budget-studio/actions/runs/52309110301)（[合格job](https://github.com/Masanori-Spec/texture-budget-studio/actions/runs/52309110301/job/161774911018)、commit 14a23d3ce640826046c0282683b89c8b0fe1545f）。Chromium 151.0.7922.34で10受入ブロック、64画面幅/言語/経路と16 accessible name、実IndexedDB復元/競合・実ファイル出力・独立59,049候補総当たり、外部通信試行/送信/page errorすべて0。別途実Godot 18正常合成 Image の104 mip/72,322 byte・offset一致。**実VRAM・端末対応・画質の測定ではありません。** 撮影画像の手動目視、物理端末、他ブラウザ、手動スクリーンリーダーは未確認。
+
+配布物は合格した同一ZIP（ファイル名・同梱版表記は v0.1.0-dev）を変更せず案内します。94,575 bytes、SHA-256 aa0f299b4a60296bd780db097fa66d11ec3320d2fa281896422183cceb925517、manifest 45件。内部の開発時点のREADME/証跡は歴史的記録として保持し、実CI合格は本リポジトリREADMEと上記runで確認できます。ZIP/workflowの改名や再ビルドによる別成果物はありません。データは全て合成・非個人・非機密。
 
 ## 起動
 
@@ -40,7 +42,7 @@ http://127.0.0.1:8771/ を開く。file:// は非対応、日本語既定、英�
 - 独立Python62 packet（INFEASIBLE40/OPTIMAL21/HOLD1、57診断/5レビュー済、122プロファイル、186場面）、現在計画60,475候補、適用元364候補の総当たり、下界、payload、recipe整合済hash書換え拒否。
 - 10素材×3候補=59,049通り、3場面、コスト46、9変更、重なり2,983,520B。JS探索2終端・4,601安全枝刈り、独立全候補一致。Node実測13ms解析・13ms packet、31,009B（合成例・速度保証なし）。
 - 実Godot 4.8 stable：独自合成18画像、R8/RG8/RGB8/RGBA8（奇数含む）と実S3TC BC1/BC3（2の累乗寸法）、104段mip・72,322byteと実Image offsetがJS/Pythonと一致。実GPUメモリ、画質、BC4/5/7・ETC2・ASTCの実データ確認ではない。docs/evidence/native-payload.json。
-- ローカルHTTP16 exact bytes・厳格CSP/Referrer/DNS/Content-Type。実Chromiumゲート未達。脚本は10受入ブロック、日英×8画面×4幅64件・16 accessible name、実download/独立計画/改変拒否、実IndexedDB復元/競合、59,049 browser実計画を独立照合、外部通信/エラー0を要求。
+- ローカルHTTP16 exact bytes・厳格CSP/Referrer/DNS/Content-Type。上記実Chromium10全ブロック合格：日英・閉塞下界、mip実画面と末尾block・編集拒否/draft保持、共有素材同時保持・重複拒否、機種予算修正・固定条件閉塞・非対応現設定の明示、厳格JSONと明示適用・基準差分、3レビュー・実JSON/recipe出力・独立元案/現案の完全総当たり・整合済改変拒否、stale復元、実IndexedDB/別タブ競合、320/390/768/1440×8画面×2言語の64検証（ルートoverflow非隠蔽、幅一致）と16 accessible name・meterラベル/キーボード表、実browser 59,049候補総当たりproof（コスト46・9変更、2,983,520B、実測10ms分析/10ms packet、31,009B、特定合成例で速度保証なし）。外部試行/送信/page errorすべて0。
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -55,7 +57,7 @@ http://127.0.0.1:8771/ を開く。file:// は非対応、日本語既定、英�
 
     TEXTUREBUDGET_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/texture-budget-acceptance
 
-[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ Ubuntu24.04、contents:read、20分timeout、cache/artifact/有料runnerなし。完全ZIP SHA・manifest・外部/同梱workflow一致を確認し実行。実ブラウザ未達。
+[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ Ubuntu24.04、contents:read、20分timeout、cache/artifact/有料runnerなし。完全ZIP SHA・manifest・外部/同梱workflow一致を確認し実行。上記runで実ブラウザ受入合格。
 
 ## 制限
 
